@@ -4,43 +4,19 @@ public class OOPSBannerApp {
         printOOPS();
     }
 
-    // UC4 - Using Array and Loop
+    // UC5 - Combined Array Declaration & Initialization
     public static void printOOPS() {
 
         String[] banner = {
 
-                String.join("   ",
-                        " ***** ",
-                        " ***** ",
-                        " ****** ",
-                        " ***** "),
+                String.join("   ", " ***** ", " ***** ", " ****** ", " ***** "),
+                String.join("   ", "*     *", "*     *", "*     *", "*     *"),
+                String.join("   ", "*     *", "*     *", "*     *", "*     *"),
+                String.join("   ", "*     *", "*     *", "******  ", " ***** "),
+                String.join("   ", " ***** ", " ***** ", "*       ", "     * ")
 
-                String.join("   ",
-                        "*     *",
-                        "*     *",
-                        "*     *",
-                        "*     *"),
-
-                String.join("   ",
-                        "*     *",
-                        "*     *",
-                        "*     *",
-                        "*     *"),
-
-                String.join("   ",
-                        "*     *",
-                        "*     *",
-                        "******  ",
-                        " ***** "),
-
-                String.join("   ",
-                        " ***** ",
-                        " ***** ",
-                        "*       ",
-                        "     * ")
         };
 
-        // Enhanced for-loop
         for (String line : banner) {
             System.out.println(line);
         }
