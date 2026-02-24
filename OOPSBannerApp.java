@@ -1,59 +1,86 @@
-ppublic class OOPSBannerApp {
+import java.util.HashMap;
+import java.util.Map;
+
+public class OOPSBannerApp {
 
     public static void main(String[] args) {
-        printBanner();
+        printBanner("OOPS");
     }
 
-    // UC6 - Static Helper Methods
-    public static void printBanner() {
+    // UC7 - Display Logic
+    public static void printBanner(String word) {
 
-        String[] O = buildO();
-        String[] P = buildP();
-        String[] S = buildS();
+        Map<Character, CharacterPatternMap> patternLibrary = initializePatterns();
 
-        // Loop to print combined banner
-        for (int i = 0; i < O.length; i++) {
-            System.out.println(
-                    String.join("   ",
-                            O[i],
-                            O[i],
-                            P[i],
-                            S[i]
-                    )
-            );
+        int height = 5;
+
+        for (int row = 0; row < height; row++) {
+
+            StringBuilder lineBuilder = new StringBuilder();
+
+            for (char ch : word.toCharArray()) {
+
+                CharacterPatternMap pattern = patternLibrary.get(ch);
+
+                if (pattern != null) {
+                    lineBuilder.append(pattern.getPattern()[row]);
+                    lineBuilder.append("   ");
+                }
+            }
+
+            System.out.println(lineBuilder);
         }
     }
 
-    // Helper method for letter O
-    public static String[] buildO() {
-        return new String[]{
+    // Initialize all character patterns
+    private static Map<Character, CharacterPatternMap> initializePatterns() {
+
+        Map<Character, CharacterPatternMap> map = new HashMap<>();
+
+        map.put('O', new CharacterPatternMap('O', new String[]{
                 " ***** ",
                 "*     *",
                 "*     *",
                 "*     *",
                 " ***** "
-        };
-    }
+        }));
 
-    // Helper method for letter P
-    public static String[] buildP() {
-        return new String[]{
+        map.put('P', new CharacterPatternMap('P', new String[]{
                 "****** ",
                 "*     *",
                 "****** ",
                 "*       ",
                 "*       "
-        };
-    }
+        }));
 
-    // Helper method for letter S
-    public static String[] buildS() {
-        return new String[]{
+        map.put('S', new CharacterPatternMap('S', new String[]{
                 " ***** ",
                 "*       ",
                 " ***** ",
                 "      *",
                 " ***** "
-        };
+        }));
+
+        return map;
+    }
+
+    // Static Inner Class (UC7 Requirement)
+    static class CharacterPatternMap {
+
+        private char character;
+        private String[] pattern;
+
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
+        }
     }
 }
