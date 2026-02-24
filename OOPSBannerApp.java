@@ -1,24 +1,59 @@
-public class OOPSBannerApp {
+ppublic class OOPSBannerApp {
 
     public static void main(String[] args) {
-        printOOPS();
+        printBanner();
     }
 
-    // UC5 - Combined Array Declaration & Initialization
-    public static void printOOPS() {
+    // UC6 - Static Helper Methods
+    public static void printBanner() {
 
-        String[] banner = {
+        String[] O = buildO();
+        String[] P = buildP();
+        String[] S = buildS();
 
-                String.join("   ", " ***** ", " ***** ", " ****** ", " ***** "),
-                String.join("   ", "*     *", "*     *", "*     *", "*     *"),
-                String.join("   ", "*     *", "*     *", "*     *", "*     *"),
-                String.join("   ", "*     *", "*     *", "******  ", " ***** "),
-                String.join("   ", " ***** ", " ***** ", "*       ", "     * ")
-
-        };
-
-        for (String line : banner) {
-            System.out.println(line);
+        // Loop to print combined banner
+        for (int i = 0; i < O.length; i++) {
+            System.out.println(
+                    String.join("   ",
+                            O[i],
+                            O[i],
+                            P[i],
+                            S[i]
+                    )
+            );
         }
+    }
+
+    // Helper method for letter O
+    public static String[] buildO() {
+        return new String[]{
+                " ***** ",
+                "*     *",
+                "*     *",
+                "*     *",
+                " ***** "
+        };
+    }
+
+    // Helper method for letter P
+    public static String[] buildP() {
+        return new String[]{
+                "****** ",
+                "*     *",
+                "****** ",
+                "*       ",
+                "*       "
+        };
+    }
+
+    // Helper method for letter S
+    public static String[] buildS() {
+        return new String[]{
+                " ***** ",
+                "*       ",
+                " ***** ",
+                "      *",
+                " ***** "
+        };
     }
 }
