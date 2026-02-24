@@ -1,86 +1,71 @@
+/**
+ * OOPSBannerApp
+ * UC8 - Uses HashMap to store character patterns
+ * and renders banner using a function.
+ *
+ * @author Prachi Shaw
+ * @version 8.0
+ */
+
 import java.util.HashMap;
 import java.util.Map;
 
 public class OOPSBannerApp {
 
-    public static void main(String[] args) {
-        printBanner("OOPS");
+    // Centralized Pattern Storage using HashMap
+    private static final Map<Character, String[]> patternMap = new HashMap<>();
+
+    static {
+        patternMap.put('O', new String[]{
+                " OOOOO ",
+                " O   O ",
+                " O   O ",
+                " O   O ",
+                " OOOOO "
+        });
+
+        patternMap.put('P', new String[]{
+                " PPPPP ",
+                " P   P ",
+                " PPPPP ",
+                " P     ",
+                " P     "
+        });
+
+        patternMap.put('S', new String[]{
+                " SSSSS ",
+                " S     ",
+                " SSSSS ",
+                "     S ",
+                " SSSSS "
+        });
     }
 
-    // UC7 - Display Logic
-    public static void printBanner(String word) {
+    public static void main(String[] args) {
 
-        Map<Character, CharacterPatternMap> patternLibrary = initializePatterns();
+        String word = "OOPS";
+        renderBanner(word);
+
+    }
+
+    // Rendering Function using nested loops
+    public static void renderBanner(String word) {
 
         int height = 5;
 
         for (int row = 0; row < height; row++) {
 
-            StringBuilder lineBuilder = new StringBuilder();
+            for (int i = 0; i < word.length(); i++) {
 
-            for (char ch : word.toCharArray()) {
+                char ch = word.charAt(i);
 
-                CharacterPatternMap pattern = patternLibrary.get(ch);
-
-                if (pattern != null) {
-                    lineBuilder.append(pattern.getPattern()[row]);
-                    lineBuilder.append("   ");
+                if (patternMap.containsKey(ch)) {
+                    System.out.print(patternMap.get(ch)[row] + "  ");
                 }
+
             }
 
-            System.out.println(lineBuilder);
-        }
-    }
-
-    // Initialize all character patterns
-    private static Map<Character, CharacterPatternMap> initializePatterns() {
-
-        Map<Character, CharacterPatternMap> map = new HashMap<>();
-
-        map.put('O', new CharacterPatternMap('O', new String[]{
-                " ***** ",
-                "*     *",
-                "*     *",
-                "*     *",
-                " ***** "
-        }));
-
-        map.put('P', new CharacterPatternMap('P', new String[]{
-                "****** ",
-                "*     *",
-                "****** ",
-                "*       ",
-                "*       "
-        }));
-
-        map.put('S', new CharacterPatternMap('S', new String[]{
-                " ***** ",
-                "*       ",
-                " ***** ",
-                "      *",
-                " ***** "
-        }));
-
-        return map;
-    }
-
-    // Static Inner Class (UC7 Requirement)
-    static class CharacterPatternMap {
-
-        private char character;
-        private String[] pattern;
-
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        public char getCharacter() {
-            return character;
-        }
-
-        public String[] getPattern() {
-            return pattern;
+            System.out.println();
         }
     }
 }
