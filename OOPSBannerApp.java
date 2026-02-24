@@ -4,43 +4,45 @@ public class OOPSBannerApp {
         printOOPS();
     }
 
-    // UC3 - Using String.join() instead of '+' operator
+    // UC4 - Using Array and Loop
     public static void printOOPS() {
 
-        String line1 = String.join("   ",
-                " ***** ",
-                " ***** ",
-                " ****** ",
-                " ***** ");
+        String[] banner = {
 
-        String line2 = String.join("   ",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *");
+                String.join("   ",
+                        " ***** ",
+                        " ***** ",
+                        " ****** ",
+                        " ***** "),
 
-        String line3 = String.join("   ",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *");
+                String.join("   ",
+                        "*     *",
+                        "*     *",
+                        "*     *",
+                        "*     *"),
 
-        String line4 = String.join("   ",
-                "*     *",
-                "*     *",
-                "******  ",
-                " ***** ");
+                String.join("   ",
+                        "*     *",
+                        "*     *",
+                        "*     *",
+                        "*     *"),
 
-        String line5 = String.join("   ",
-                " ***** ",
-                " ***** ",
-                "*       ",
-                "     * ");
+                String.join("   ",
+                        "*     *",
+                        "*     *",
+                        "******  ",
+                        " ***** "),
 
-        System.out.println(line1);
-        System.out.println(line2);
-        System.out.println(line3);
-        System.out.println(line4);
-        System.out.println(line5);
+                String.join("   ",
+                        " ***** ",
+                        " ***** ",
+                        "*       ",
+                        "     * ")
+        };
+
+        // Enhanced for-loop
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
